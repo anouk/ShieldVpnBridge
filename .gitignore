@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+.kotlin/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+release/
+keystore.properties
+*.keystore
+*.jks
+
+# Raw tunnel config dump — contains the real WireGuard private key. Never commit.
+conf_dump.bin

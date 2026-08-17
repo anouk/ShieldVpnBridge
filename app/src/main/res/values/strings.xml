@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shield VPN Bridge</string>
+
+    <string name="title_edit_config">Tunnel config</string>
+    <string name="title_app_picker">Choose apps</string>
+
+    <!-- MainActivity -->
+    <string name="section_status">Tunnel</string>
+    <string name="section_config">Configuration</string>
+
+    <string name="state_up">UP</string>
+    <string name="state_down">DOWN</string>
+    <string name="state_toggle">…toggling…</string>
+    <string name="state_blocked">BLOCKED — kill switch (apps offline until connected)</string>
+
+    <string name="action_enable">Enable tunnel</string>
+    <string name="action_disable">Disable tunnel</string>
+    <string name="action_edit_config">Edit tunnel config</string>
+    <string name="action_choose_apps">Choose apps</string>
+    <string name="action_auto_start">Auto-start on boot</string>
+    <string name="action_kill_switch">Kill switch — block selected apps whenever the tunnel isn\'t connected</string>
+
+    <string name="kill_switch_warn_title">Turn off kill switch?</string>
+    <string name="kill_switch_warn_message">With the kill switch off, the selected apps can reach the internet over the normal gateway whenever the tunnel is down — their traffic will NOT be protected.</string>
+    <string name="kill_switch_warn_confirm">Turn off anyway</string>
+
+    <string name="stats_format">RX %1$s  •  TX %2$s</string>
+    <string name="handshake_none">No handshake yet</string>
+    <string name="handshake_format">Last handshake %1$d s ago</string>
+
+    <string name="config_none">No config saved yet — tap \"Edit tunnel config\"</string>
+    <string name="config_invalid">Saved config does not parse — re-open the editor to fix</string>
+    <string name="config_summary_peer">Peer: %1$s</string>
+    <string name="config_summary_apps">Routed apps: %1$d</string>
+
+    <!-- ConfigEditActivity -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_browse">Browse for .conf…</string>
+    <string name="picker_up">.. (up one level)</string>
+    <string name="picker_empty_dir">Folder is empty</string>
+    <string name="picker_choose_location">Choose a location</string>
+    <string name="picker_grant_option">Grant full storage access…</string>
+    <string name="picker_appdir_hint">Without full storage access only the app\'s own folders are readable — put wg.conf in Android/data/com.basecamp.shieldvpn/files on the USB stick</string>
+    <string name="toast_grant_all_files">Allow \"All files access\" for Shield VPN Bridge, then press Browse again</string>
+    <string name="toast_grant_via_adb">No settings screen for file access — run: adb shell appops set com.basecamp.shieldvpn MANAGE_EXTERNAL_STORAGE allow</string>
+    <string name="hint_conf">Paste your wg-quick .conf here…\n\n[Interface]\nPrivateKey = …\nAddress = 10.0.0.2/32\n\n[Peer]\nPublicKey = …\nEndpoint = host:51820\nAllowedIPs = 0.0.0.0/0</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_config">No tunnel config saved — paste a .conf first</string>
+    <string name="toast_bad_config">Config rejected: %1$s</string>
+    <string name="toast_bring_up_failed">Tunnel failed to start: %1$s</string>
+    <string name="toast_vpn_consent_denied">VPN consent denied — tunnel not started</string>
+    <string name="toast_config_saved">Config saved</string>
+    <string name="toast_loaded_from">Loaded from %1$s</string>
+    <string name="toast_load_failed">Could not read %1$s: %2$s</string>
+    <string name="toast_apps_saved">App selection saved</string>
+    <string name="toast_apps_save_failed">Could not save app selection: %1$s</string>
+
+    <!-- AppPickerActivity -->
+    <string name="app_picker_hint">Tick the apps whose traffic should go through the tunnel. Everything else uses Android\'s normal default gateway.</string>
+</resources>
