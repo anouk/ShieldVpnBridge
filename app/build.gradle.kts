@@ -11,8 +11,8 @@ android {
         applicationId = "com.basecamp.shieldvpn"
         minSdk = 29           // Shield Pro 2019 runs Android 11 (API 30); 29 leaves room.
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     buildTypes {

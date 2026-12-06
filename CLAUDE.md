@@ -25,11 +25,26 @@ needed on the Shield).
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
-& 'C:\Users\Miah\.gradle\wrapper\dists\gradle-8.7-bin\bhs2wmbdwecv87pi65oeuq5iu\gradle-8.7\bin\gradle.bat' `
-  :app:assembleDebug --console=plain --no-daemon
+.\gradlew.bat :app:assembleDebug --console=plain --no-daemon
 & 'C:\Users\Miah\AppData\Local\Android\Sdk\platform-tools\adb.exe' install -r `
   .\app\build\outputs\apk\debug\app-debug.apk
 ```
+
+The Gradle wrapper (8.7) is checked in; the old direct path to the gradle dist
+still works but isn't needed.
+
+## Releasing
+
+Public repo: `github.com/anouk/ShieldVpnBridge`. To cut a release:
+
+1. Bump `versionCode`/`versionName` in `app/build.gradle.kts`.
+2. Commit, push `master`.
+3. Build the debug APK (sideload-signed is fine for this project), then:
+   `gh release create vX.Y.Z ShieldVpnBridge-vX.Y.Z-debug.apk --title ... --notes ...`
+
+Never attach anything containing a real key. Screenshots live in `docs/`
+(repo history once held TV captures of copyrighted movie frames — don't
+re-add that kind of thing; app UI screenshots only).
 
 ## Architecture
 
@@ -56,7 +71,7 @@ AppPickerActivity rewrites that line.
 | File | Purpose |
 | --- | --- |
 | `MainActivity.kt` | Toggle, status panel (handshake age, RX/TX), "Edit config" and "Choose apps" buttons, auto-start switch. |
-| `ConfigEditActivity.kt` | Multi-line EditText for raw `.conf` text. Validates via `Config.parse()` on save. Optional "Load from /sdcard/wg.conf". |
+| `ConfigEditActivity.kt` | Multi-line EditText for raw `.conf` text. Validates via `Config.parse()` on save. "Browse for .conf…" opens a built-in file browser (Android TV has no SAF picker; needs the MANAGE_EXTERNAL_STORAGE "All files access" grant on API 30+). |
 | `AppPickerActivity.kt` | RecyclerView of installed packages with checkboxes. Writes selection back to the conf as `IncludedApplications`. |
 | `TunnelConfigRepo.kt` | DataStore-backed. Holds raw conf text + auto-start flag. |
 | `TunnelManager.kt` | Process-wide singleton wrapping `GoBackend`. Exposes `state` and `statistics` flows. |
