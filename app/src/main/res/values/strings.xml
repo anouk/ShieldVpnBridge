@@ -38,6 +38,12 @@
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_browse">Browse for .conf…</string>
+    <string name="action_receive">Receive over network…</string>
+    <string name="receive_title">Receive config</string>
+    <string name="receive_message">On another device on this network, open:\n\n%1$s\n\nThe page lets you paste or drop your .conf and send it here. The server stops as soon as this dialog closes (or after 10 minutes).</string>
+    <string name="receive_no_network">No LAN address found — is the device connected to the network?</string>
+    <string name="receive_start_failed">Could not start receiver: %1$s</string>
+    <string name="toast_received_from">Config received from %1$s — review and Save</string>
     <string name="picker_up">.. (up one level)</string>
     <string name="picker_empty_dir">Folder is empty</string>
     <string name="picker_choose_location">Choose a location</string>

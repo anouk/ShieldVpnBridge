@@ -11,8 +11,8 @@ android {
         applicationId = "com.basecamp.shieldvpn"
         minSdk = 29           // Shield Pro 2019 runs Android 11 (API 30); 29 leaves room.
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.2.0"
     }
 
     buildTypes {
@@ -48,4 +48,6 @@ dependencies {
     // Official WireGuard for Android tunnel library. Bundles wireguard-go as a
     // prebuilt .so for all common ABIs; we just drive it.
     implementation("com.wireguard.android:tunnel:1.0.20260102")
+
+    testImplementation("junit:junit:4.13.2")
 }

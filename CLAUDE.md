@@ -71,7 +71,8 @@ AppPickerActivity rewrites that line.
 | File | Purpose |
 | --- | --- |
 | `MainActivity.kt` | Toggle, status panel (handshake age, RX/TX), "Edit config" and "Choose apps" buttons, auto-start switch. |
-| `ConfigEditActivity.kt` | Multi-line EditText for raw `.conf` text. Validates via `Config.parse()` on save. "Browse for .conf…" opens a built-in file browser (Android TV has no SAF picker; needs the MANAGE_EXTERNAL_STORAGE "All files access" grant on API 30+). |
+| `ConfigEditActivity.kt` | Multi-line EditText for raw `.conf` text. Validates via `Config.parse()` on save. "Browse for .conf…" opens a built-in file browser (Android TV has no SAF picker; needs the MANAGE_EXTERNAL_STORAGE "All files access" grant on API 30+). "Receive over network…" runs ConfigReceiverServer while a dialog shows its URL. |
+| `ConfigReceiverServer.kt` | On-demand (never always-on) HTTP server, port 8099 or fallback, for sending the `.conf` from a browser on the LAN. Random URL token, upload-only, 64 KiB cap, validates before accepting, stopped on dialog dismiss / 10 min. Covered by JVM unit tests (`app/src/test`). |
 | `AppPickerActivity.kt` | RecyclerView of installed packages with checkboxes. Writes selection back to the conf as `IncludedApplications`. |
 | `TunnelConfigRepo.kt` | DataStore-backed. Holds raw conf text + auto-start flag. |
 | `TunnelManager.kt` | Process-wide singleton wrapping `GoBackend`. Exposes `state` and `statistics` flows. |

@@ -128,7 +128,81 @@ class ConfigEditActivity : AppCompatActivity() {
             }
         }
 
+        ui.btnReceive.setOnClickListener { startReceiver() }
+
         ui.btnCancel.setOnClickListener { finish() }
+    }
+
+    // ---- On-demand LAN receiver -------------------------------------------
+
+    private var receiver: ConfigReceiverServer? = null
+    private var receiverDialog: androidx.appcompat.app.AlertDialog? = null
+    private val receiverTimeout = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /**
+     * Spin up [ConfigReceiverServer], show its one-time URL, and keep it
+     * alive only while the dialog is up (hard cap 10 min). A valid conf
+     * posted from the browser lands in the editor — NOT saved; the user still
+     * reviews and presses Save.
+     */
+    private fun startReceiver() {
+        stopReceiver()
+        val server = ConfigReceiverServer(
+            validate = { text ->
+                runCatching { TunnelConfigRepo.parse(text) }.exceptionOrNull()?.let {
+                    it.message ?: "unparseable config"
+                }
+            },
+            onReceived = { text, remoteHost ->
+                runOnUiThread {
+                    ui.editConf.setText(text)
+                    Toast.makeText(
+                        this,
+                        getString(R.string.toast_received_from, remoteHost),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    stopReceiver() // also dismisses the dialog
+                }
+            },
+        )
+        val started = runCatching { server.start() }
+        started.onFailure {
+            Toast.makeText(
+                this,
+                getString(R.string.receive_start_failed, it.message ?: "?"),
+                Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
+        val url = server.url()
+        if (url == null) {
+            server.stop()
+            Toast.makeText(this, R.string.receive_no_network, Toast.LENGTH_LONG).show()
+            return
+        }
+        receiver = server
+        receiverDialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.receive_title)
+            .setMessage(getString(R.string.receive_message, url))
+            .setNegativeButton(R.string.action_cancel, null)
+            .setOnDismissListener { stopReceiver() }
+            .show()
+        receiverTimeout.postDelayed({ stopReceiver() }, 10 * 60 * 1000L)
+    }
+
+    private fun stopReceiver() {
+        receiverTimeout.removeCallbacksAndMessages(null)
+        receiver?.stop()
+        receiver = null
+        receiverDialog?.let { d ->
+            receiverDialog = null // null first: dismiss triggers the listener
+            if (d.isShowing) d.dismiss()
+        }
+    }
+
+    override fun onDestroy() {
+        stopReceiver()
+        super.onDestroy()
     }
 
     // ---- In-app file browser (Android TV has no SAF DocumentsUI) ----------

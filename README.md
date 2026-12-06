@@ -24,7 +24,8 @@ handshaking, their traffic is blackholed instead of leaking.
   else. Validated with the official parser on save.
 - **TV-friendly config loading** — typing a private key with a remote is
   miserable, so the editor can also load the `.conf` from a file (USB stick or
-  `/sdcard`, via a built-in file browser) or you can push it over `adb`.
+  `/sdcard`, via a built-in file browser), receive it over the LAN from a
+  browser on another device, or you can push it over `adb`.
 - **Auto-start on boot** — optionally re-arms the tunnel (or the blackhole,
   when the kill switch is on) after a reboot.
 - **Live status** — tunnel state, last-handshake age, and RX/TX counters.
@@ -66,8 +67,17 @@ adb install -r ShieldVpnBridge-v0.1.1-debug.apk
 
 ### Getting the `.conf` onto the device
 
-Three options, in rough order of convenience:
+Four options, in rough order of convenience:
 
+- **Over the network**: **Edit tunnel config** → **Receive over network…**.
+  The TV shows a one-time URL (e.g. `http://<tv-ip>:8099/x7k2mq`); open it in
+  a browser on your PC or phone, paste or drag-drop the `.conf`, hit **Send
+  to TV**. The received config lands in the editor for review — you still
+  press **Save**. The server only exists while that dialog is open (10-minute
+  cap), accepts uploads only (it never serves your current config), validates
+  with the WireGuard parser before accepting, and hides behind a random
+  one-time URL token. Note the transfer is plain HTTP on your LAN —
+  same trust model as pushing the file over `adb`.
 - **USB stick**: copy `wg.conf` to a stick, then **Edit tunnel config** →
   **Browse for .conf…**. On API 30+ the browser needs the "All files access"
   grant the first time; the app walks you through it (or run
